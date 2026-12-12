@@ -1,19 +1,14 @@
-#include "LearningAgentPlayerController.h"
+#include "NavAgentController.h"
 
 #include "EnhancedInputComponent.h"
 #include "InputMappingContext.h"
 #include "EnhancedInputSubsystems.h"
-#include "LearningAgentCharacter.h"
+#include "NavAgent.h"
 
-void ALearningAgentPlayerController::BeginPlay()
+void ANavAgentController::BeginPlay()
 {
 	Super::BeginPlay();
-
-	UE_LOG(LogTemp, Warning, TEXT("BeginPlay | Local: %d | LP: %s | IMC: %s"),
-		IsLocalController(),
-		*GetNameSafe(GetLocalPlayer()),
-		*GetNameSafe(MappingContext));
-
+	
 	if (!IsLocalController() || !MappingContext) 
 		return;
 	
@@ -25,37 +20,38 @@ void ALearningAgentPlayerController::BeginPlay()
 	}
 }
 
-void ALearningAgentPlayerController::SetupInputComponent()
+void ANavAgentController::SetupInputComponent()
 {
 	Super::SetupInputComponent();
 
 	UEnhancedInputComponent* EIC = Cast<UEnhancedInputComponent>(InputComponent);
-	if (!ensureMsgf(EIC, TEXT("Enhanced Input Component not set as default"))) return;
+	if (!ensureMsgf(EIC, TEXT("Enhanced Input Component not set as default"))) 
+		return;
 
 	if (IA_Move)
 		EIC->BindAction(IA_Move, ETriggerEvent::Triggered, this, &ThisClass::Move);
 }
 
-void ALearningAgentPlayerController::OnPossess(APawn* InPawn)
+void ANavAgentController::OnPossess(APawn* InPawn)
 {
 	Super::OnPossess(InPawn);
 	UE_LOG(LogTemp, Warning, TEXT("Possess %s"), *GetNameSafe(InPawn));
 	
-	LearningAgentCharacter = Cast<ALearningAgentCharacter>(InPawn);
+	NavAgent = Cast<ANavAgent>(InPawn);
 }
 
-void ALearningAgentPlayerController::OnUnPossess()
+void ANavAgentController::OnUnPossess()
 {
 	Super::OnUnPossess();
-	LearningAgentCharacter = nullptr;
+	NavAgent = nullptr;
 }
 
-void ALearningAgentPlayerController::Move(const FInputActionValue& Value)
+void ANavAgentController::Move(const FInputActionValue& Value)
 {
 	UE_LOG(LogTemp, Warning, TEXT("Move %s | Pawn: %s"),
-		*Value.ToString(), *GetNameSafe(LearningAgentCharacter));
+		*Value.ToString(), *GetNameSafe(NavAgent));
 	
-	if (!LearningAgentCharacter) 
+	if (!NavAgent) 
 		return;
 
 	const FVector2D Axis = Value.Get<FVector2D>();
@@ -64,5 +60,6 @@ void ALearningAgentPlayerController::Move(const FInputActionValue& Value)
 	const FVector Forward = FRotationMatrix(YawRot).GetUnitAxis(EAxis::X);
 	const FVector Right   = FRotationMatrix(YawRot).GetUnitAxis(EAxis::Y);
 
-	LearningAgentCharacter->Move(Forward * Axis.Y + Right * Axis.X);
+	NavAgent->Move(Forward * Axis.Y + Right * Axis.X, 1.0f);
 }
+

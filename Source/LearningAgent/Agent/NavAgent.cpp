@@ -1,10 +1,11 @@
-#include "LearningAgentCharacter.h"
+#include "NavAgent.h"
 
 #include "Components/StaticMeshComponent.h"
 #include "GameFramework/SpringArmComponent.h"
 #include "Camera/CameraComponent.h"
+#include "NavArena.h"
 
-ALearningAgentCharacter::ALearningAgentCharacter()
+ANavAgent::ANavAgent()
 {
 	PrimaryActorTick.bCanEverTick = true;
 	
@@ -18,25 +19,17 @@ ALearningAgentCharacter::ALearningAgentCharacter()
 	StaticMesh->SetupAttachment(RootComponent);
 }
 
-void ALearningAgentCharacter::BeginPlay()
+void ANavAgent::Move(const FVector& Direction, float Speed)
 {
-	Super::BeginPlay();
-	
+    AddMovementInput(Direction, FMath::Clamp(Speed, 0.f, 1.f));
 }
 
-void ALearningAgentCharacter::Tick(float DeltaTime)
+void ANavAgent::ResetState(const FVector& Location)
 {
-	Super::Tick(DeltaTime);
-
+	SetActorLocation(Location);
 }
 
-void ALearningAgentCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
+FVector ANavAgent::GetCurrentObjective() const
 {
-	Super::SetupPlayerInputComponent(PlayerInputComponent);
-	
-}
-
-void ALearningAgentCharacter::Move(FVector MovementDirection)
-{
-	AddMovementInput(MovementDirection);	
+	return Arena ? Arena->GetGoalLocation() : GetActorLocation();
 }

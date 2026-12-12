@@ -2,20 +2,18 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/PlayerController.h"
-#include "LearningAgentPlayerController.generated.h"
+#include "NavAgentController.generated.h"
 
 class UInputMappingContext;
 class UInputAction;
 struct FInputActionValue;
-class ALearningAgentCharacter; 
+class ANavAgent; 
 
 UCLASS()
-class LEARNINGAGENT_API ALearningAgentPlayerController : public APlayerController
+class LEARNINGAGENT_API ANavAgentController : public APlayerController
 {
 	GENERATED_BODY()
 
-public:
-	
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupInputComponent() override;
@@ -31,11 +29,11 @@ protected:
 	
 	/** Agent */
 	UPROPERTY()
-	TObjectPtr<ALearningAgentCharacter> LearningAgentCharacter;
+	TObjectPtr<ANavAgent> NavAgent;
 	
 	/** Enhanced Input functions */	
 	void Move(const FInputActionValue& Value); 
 
 private:
 	
-};	
+};

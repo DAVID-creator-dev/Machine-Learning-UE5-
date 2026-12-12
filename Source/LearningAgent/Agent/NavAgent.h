@@ -2,25 +2,29 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
-#include "LearningAgentCharacter.generated.h"
+#include "NavAgent.generated.h"
 
 class UCameraComponent;
 class USpringArmComponent;
 class UStaticMeshComponent;
+class ANavArena; 
 
 UCLASS()
-class LEARNINGAGENT_API ALearningAgentCharacter : public ACharacter
+class LEARNINGAGENT_API ANavAgent : public ACharacter
 {
 	GENERATED_BODY()
 
 public:
-	ALearningAgentCharacter();
+	ANavAgent();
 	
-	void Move(FVector MovementInput); 
+	void Move(const FVector& Direction, float Speed);
+	void ResetState(const FVector& Location);
+	FVector GetCurrentObjective() const; 
 
-protected:
-	virtual void BeginPlay() override;
+	UPROPERTY()
+	ANavArena* Arena = nullptr;
 	
+protected:
 	UPROPERTY(BlueprintReadOnly, VisibleDefaultsOnly, Category = "Agent")
 	UCameraComponent* Camera;
 
@@ -29,9 +33,4 @@ protected:
 	
 	UPROPERTY(BlueprintReadOnly, VisibleDefaultsOnly, Category = "Agent")
 	UStaticMeshComponent* StaticMesh;
-
-public:	
-	virtual void Tick(float DeltaTime) override;
-
-	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
 };
