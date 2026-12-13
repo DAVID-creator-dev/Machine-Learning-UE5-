@@ -6,8 +6,6 @@ void UAgentInteractor::SpecifyAgentObservation_Implementation(
 	FLearningAgentsObservationSchemaElement& OutObservationSchemaElement,
 	ULearningAgentsObservationSchema* InObservationSchema)
 {
-	Super::SpecifyAgentObservation_Implementation(OutObservationSchemaElement, InObservationSchema); 
-	
 	OutObservationSchemaElement = ULearningAgentsObservations::SpecifySetObservation(InObservationSchema,
 		ULearningAgentsObservations::SpecifyStructObservationFromArrayViews(InObservationSchema,
 			{
@@ -25,8 +23,6 @@ void UAgentInteractor::GatherAgentObservation_Implementation(
 	FLearningAgentsObservationObjectElement& OutObservationObjectElement,
 	ULearningAgentsObservationObject* InObservationObject, const int32 AgentId)
 {
-	Super::GatherAgentObservation_Implementation(OutObservationObjectElement, InObservationObject, AgentId);
-	
 	ANavAgent* NavAgent = Cast<ANavAgent>(GetAgent(AgentId));
 	if (!NavAgent)
 		return; 
@@ -53,8 +49,6 @@ void UAgentInteractor::SpecifyAgentAction_Implementation(
 	FLearningAgentsActionSchemaElement& OutActionSchemaElement,
 	ULearningAgentsActionSchema* InActionSchema)
 {
-	Super::SpecifyAgentAction_Implementation(OutActionSchemaElement, InActionSchema);
-    
 	TMap<FName, FLearningAgentsActionSchemaElement> Elements = {
 		{ 
 			TEXT("Move"), 
@@ -79,8 +73,6 @@ void UAgentInteractor::PerformAgentAction_Implementation(const ULearningAgentsAc
                                                          const FLearningAgentsActionObjectElement&
                                                          InActionObjectElement, const int32 AgentId)
 {
-	Super::PerformAgentAction_Implementation(InActionObject, InActionObjectElement, AgentId);
-
 	ANavAgent* NavAgent = Cast<ANavAgent>(GetAgent(AgentId));
 	if (!NavAgent) 
 		return; 

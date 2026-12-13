@@ -25,10 +25,14 @@ public:
 	UPROPERTY(EditAnywhere) 
 	TSubclassOf<ANavAgent> AgentClass;
 	
+	UPROPERTY(EditAnywhere)
+	bool bIsRandom; 
+	
 	UPROPERTY(VisibleInstanceOnly, Transient)
 	TObjectPtr<ANavAgent> Agent;
 
 	ANavAgent* SpawnAgent();
+	FVector GetValidSpawnLocation(float MinRadius = 200.0f) const; 
 	void ResetEpisode() const;
 	FVector GetGoalLocation() const;
 
