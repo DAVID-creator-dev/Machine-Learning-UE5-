@@ -49,24 +49,12 @@ void UAgentInteractor::SpecifyAgentAction_Implementation(
 	FLearningAgentsActionSchemaElement& OutActionSchemaElement,
 	ULearningAgentsActionSchema* InActionSchema)
 {
-	TMap<FName, FLearningAgentsActionSchemaElement> Elements = {
-		{ 
-			TEXT("Move"), 
-			ULearningAgentsActions::SpecifyStructAction(
-				InActionSchema, 
-				{
-					{ TEXT("Direction"), ULearningAgentsActions::SpecifyDirectionAction(InActionSchema) },
-					{ TEXT("Velocity"), ULearningAgentsActions::SpecifyFloatAction(InActionSchema, 1.0f) }
-				}
-			)
-		}
-	};
-
-	OutActionSchemaElement = ULearningAgentsActions::SpecifyExclusiveUnionAction(
-		InActionSchema, 
-		Elements, 
-		TMap<FName, float>()
-	); 
+	OutActionSchemaElement = ULearningAgentsActions::SpecifyStructAction(
+		 InActionSchema,
+		 {
+			 { TEXT("Direction"), ULearningAgentsActions::SpecifyDirectionAction(InActionSchema) },
+			 { TEXT("Velocity"),  ULearningAgentsActions::SpecifyFloatAction(InActionSchema, 1.0f) }
+		 });
 }
 
 void UAgentInteractor::PerformAgentAction_Implementation(const ULearningAgentsActionObject* InActionObject,
@@ -83,7 +71,7 @@ void UAgentInteractor::PerformAgentAction_Implementation(const ULearningAgentsAc
 	FVector Dir = FVector::ZeroVector;
 	float Speed = 0.f;
 	ULearningAgentsActions::GetDirectionAction(Dir, InActionObject, Parts.FindRef(TEXT("Direction")));
-	ULearningAgentsActions::GetFloatAction(Speed, InActionObject, Parts.FindRef(TEXT("Speed")));
+	ULearningAgentsActions::GetFloatAction(Speed, InActionObject, Parts.FindRef(TEXT("Velocity")));
 
 	Dir.Z = 0.f;
 	NavAgent->Move(Dir.GetSafeNormal(), FMath::Clamp(Speed, 0.f, 1.f));

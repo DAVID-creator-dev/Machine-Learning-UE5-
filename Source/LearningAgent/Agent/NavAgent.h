@@ -16,6 +16,7 @@ class LEARNINGAGENT_API ANavAgent : public ACharacter
 
 public:
 	ANavAgent();
+	virtual void BeginPlay() override;
 	
 	void Move(const FVector& Direction, float Speed);
 	void ResetState(const FVector& Location);

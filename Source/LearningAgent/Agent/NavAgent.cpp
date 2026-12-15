@@ -19,6 +19,12 @@ ANavAgent::ANavAgent()
 	StaticMesh->SetupAttachment(RootComponent);
 }
 
+void ANavAgent::BeginPlay()
+{
+	Super::BeginPlay();
+
+}
+
 void ANavAgent::Move(const FVector& Direction, float Speed)
 {
     AddMovementInput(Direction, FMath::Clamp(Speed, 0.f, 1.f));

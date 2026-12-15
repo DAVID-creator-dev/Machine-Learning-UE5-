@@ -10,13 +10,11 @@ public class LearningAgent : ModuleRules
 	
 		PublicDependencyModuleNames.AddRange(new string[]
 		{
-			"Core", 
-			"CoreUObject", 
-			"Engine", 
-			"InputCore", 
-			"EnhancedInput", 
+			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", 
 			"LearningAgents",
-			"LearningAgentsTraining"
+			"LearningAgentsTraining",
+			"Learning",
+			"LearningTraining"
 		});
 
 		PrivateDependencyModuleNames.AddRange(new string[] {  });
