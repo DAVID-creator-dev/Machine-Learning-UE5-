@@ -25,5 +25,5 @@ Design and training of an NPC through reinforcement learning (RL) in Unreal Engi
 - Parallel training: one agent per arena, arenas duplicated in the level
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/DAVID-creator-dev/Machine-Learning-UE5/refs/heads/main/Docs/Images/V1.gif" alt="Demo">
+  <img src="https://raw.githubusercontent.com/DAVID-creator-dev/Machine-Learning-UE5-/refs/heads/main/Docs/Images/V1.gif" alt="Demo">
 </p>
